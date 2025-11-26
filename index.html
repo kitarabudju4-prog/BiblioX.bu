@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiblioX - La révolution littéraire du Burundi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary: #2c5530;
+            --primary-dark: #1e3a23;
+            --primary-light: #4a7c59;
+            --secondary: #d4af37;
+            --secondary-dark: #b8941f;
+            --accent: #e74c3c;
+            --accent-light: #ff6b6b;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --info: #3498db;
+            --text: #2c3e50;
+            --text-light: #5d6d7e;
+            --light: #f8f9fa;
+            --lighter: #fdfefe;
+            --dark: #1a1a1a;
+            --darker: #0d0d0d;
+            --gray: #6c757d;
+            --border: #e9ecef;
+            --bg-light: #f8f9fa;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 25px 50px rgba(0, 0, 0, 0.15);
+            --shadow-xl: 0 35px 60px rgba(0, 0, 0, 0.2);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            --gradient-secondary: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            --gradient-accent: linear-gradient(135deg, var(--accent), var(--accent-light));
+        }
+
+        /* Reset et base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--lighter);
+            overflow-x: hidden;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header-main {
+            padding: 20px 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header-main .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            font-size: 45px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(44, 85, 48, 0.3));
+        }
+
+        .logo-text {
+            font-size: 34px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .logo-text span::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient-secondary);
+            border-radius: 2px;
+        }
+
+        .logo-subtitle {
+            font-size: 11px;
+            color: var(--text-light);
+            margin-top: -2px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 16px 25px;
+            border: 2px solid transparent;
+            border-radius: 50px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: rgba(248, 249, 250, 0.8);
+            backdrop-filter: blur(10px);
+            font-weight: 500;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(44, 85, 48, 0.1), inset 0 2px 10px rgba(0, 0, 0, 0.02);
+            transform: scale(1.02);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 6px;
+            top: 6px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(44, 85, 48, 0.3);
+        }
+
+        .search-bar button:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(44, 85, 48, 0.4);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(44, 85, 48, 0.3);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(44, 85, 48, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(44, 85, 48, 0.4);
+        }
+
+        /* Navigation */
+        .main-nav {
+            background: var(--gradient-primary);
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-secondary);
+            box-shadow: 0 2px 10px var(--secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 20px 28px;
+            display: block;
+            transition: var(--transition);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            font-size: 15px;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 4px;
+            background: var(--gradient-secondary);
+            transition: var(--transition);
+            transform: translateX(-50%);
+            border-radius: 4px 4px 0 0;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::before,
+        .nav-menu a.active::before {
+            width: 80%;
+        }
+
+        .nav-menu a:hover::after {
+            width: 120%;
+            height: 120%;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-2px);
+        }
+
+        .nav-menu a i {
+            margin-right: 12px;
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Breaking News */
+        .breaking-news {
+            background: var(--gradient-accent);
+            color: white;
+            padding: 14px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .breaking-news::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .breaking-news .container {
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breaking-label {
+            background: var(--darker);
+            padding: 10px 24px;
+            font-weight: 800;
+            margin-right: 30px;
+            white-space: nowrap;
+            border-radius: 30px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .news-scroll {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .news-scroll marquee {
+            font-size: 15px;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(44, 85, 48, 0.92), rgba(30, 58, 35, 0.95)), url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 140px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 30px;
+            font-weight: 900;
+            line-height: 1.1;
+            text-shadow: 2px 4px 12px rgba(0,0,0,0.4);
+            background: linear-gradient(135deg, #ffffff, #f1c40f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 50px;
+            opacity: 0.95;
+            line-height: 1.6;
+            text-shadow: 1px 2px 8px rgba(0,0,0,0.3);
+            font-weight: 500;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero .btn {
+            padding: 18px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            font-weight: 700;
+        }
+
+        .btn-accent {
+            background: var(--gradient-secondary);
+            color: var(--darker);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Features pour auteurs */
+        .author-features {
+            padding: 120px 0;
+            background: var(--light);
+            position: relative;
+        }
+
+        .author-features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(180deg, rgba(248,249,250,0) 0%, var(--light) 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-weight: 900;
+            position: relative;
+            display: inline-block;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 6px;
+            background: var(--gradient-secondary);
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+            font-weight: 500;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 60px 50px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-primary);
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .feature-card:hover::after {
+            opacity: 0.02;
+        }
+
+        .feature-icon {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 40px;
+            color: white;
+            font-size: 3rem;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(44, 85, 48, 0.3);
+            position: relative;
+        }
+
+        .feature-icon::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.3;
+            animation: pulse 2s infinite;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 15px 35px rgba(44, 85, 48, 0.4);
+        }
+
+        .feature-card h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            font-weight: 800;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover h3 {
+            color: var(--primary-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.15rem;
+            transition: var(--transition);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.05); opacity: 0.5; }
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .featured-books {
+            background: white;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .featured-books::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-primary);
+            border-radius: 25px 25px 0 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid var(--border);
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            padding: 12px 24px;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            font-size: 15px;
+        }
+
+        .view-all:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateX(8px);
+            box-shadow: 0 6px 20px rgba(44, 85, 48, 0.3);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .book-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .book-cover {
+            height: 320px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .book-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+            z-index: 2;
+        }
+
+        .book-info {
+            padding: 30px;
+        }
+
+        .book-title {
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-size: 1.3rem;
+            line-height: 1.3;
+        }
+
+        .book-author {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .book-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        .rating {
+            color: var(--secondary);
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .price {
+            color: var(--success);
+            font-weight: 900;
+            font-size: 1.3rem;
+            text-shadow: 0 2px 4px rgba(39, 174, 96, 0.2);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        .sidebar-widget {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .sidebar-widget::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .widget-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .top-authors {
+            list-style: none;
+        }
+
+        .top-authors li {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            transition: var(--transition);
+        }
+
+        .top-authors li:hover {
+            transform: translateX(8px);
+        }
+
+        .top-authors li:last-child {
+            border-bottom: none;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(44, 85, 48, 0.3);
+            transition: var(--transition);
+        }
+
+        .top-authors li:hover .author-avatar {
+            transform: scale(1.1);
+        }
+
+        .author-info {
+            flex: 1;
+        }
+
+        .author-name {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+        }
+
+        .author-books {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            padding: 50px 30px;
+            position: relative;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-secondary);
+            border-radius: 4px;
+        }
+
+        .stat-item h3 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            font-weight: 900;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .stat-item p {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            font-weight: 700;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 100px 0;
+            background: var(--light);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: rgba(44, 85, 48, 0.05);
+        }
+
+        .faq-question i {
+            margin-right: 15px;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .faq-toggle {
+            margin-left: auto;
+            transition: var(--transition);
+        }
+
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 30px 25px;
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        /* Footer amélioré */
+        footer {
+            background: linear-gradient(135deg, var(--darker), #1a1a1a);
+            color: white;
+            padding: 80px 0 20px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-secondary);
+            box-shadow: 0 2px 15px var(--secondary);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient-secondary);
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+        }
+
+        .footer-about p {
+            color: #bbb;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--secondary);
+            padding-left: 8px;
+        }
+
+        .footer-contact ul {
+            list-style: none;
+        }
+
+        .footer-contact ul li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        .footer-contact ul li i {
+            color: var(--secondary);
+            margin-top: 3px;
+            font-size: 1rem;
+        }
+
+        .footer-newsletter p {
+            color: #bbb;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .newsletter-form input {
+            padding: 14px 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: var(--transition);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 2px var(--secondary);
+        }
+
+        .newsletter-form input::placeholder {
+            color: #999;
+        }
+
+        .newsletter-form button {
+            background: var(--gradient-secondary);
+            color: var(--darker);
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-secondary);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover::before {
+            left: 0;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .social-links a i {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copyright {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-bottom-links a {
+            color: #999;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            transform: scale(1.2);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        /* Page Auteurs */
+        .authors-page {
+            display: none;
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+
+        .authors-section {
+            padding: 40px 0;
+        }
+
+        .authors-section .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .authors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .author-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .author-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .author-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .author-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .author-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .author-role {
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .author-bio {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .author-articles {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .author-articles:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .pagination a {
+            display: inline-block;
+            padding: 12px 20px;
+            background: white;
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border);
+        }
+
+        .pagination a.active,
+        .pagination a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Filtres pour auteurs */
+        .authors-filters {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .filter-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: var(--bg-light);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero h1 { font-size: 4rem; }
+            .content-grid { grid-template-columns: 1fr; gap: 40px; }
+            .sidebar { grid-template-columns: repeat(2, 1fr); }
+            .section-title h2 { font-size: 3rem; }
+            .footer-content { grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+        }
+
+        @media (max-width: 992px) {
+            .header-main .container { flex-direction: column; gap: 25px; }
+            .search-bar { max-width: 100%; margin: 0; }
+            .features-grid { grid-template-columns: 1fr; }
+            .books-grid { grid-template-columns: repeat(2, 1fr); }
+            .sidebar { grid-template-columns: 1fr; }
+            .hero { padding: 100px 0; }
+            .hero h1 { font-size: 3.2rem; }
+            .hero p { font-size: 1.3rem; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+            .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu { flex-wrap: wrap; }
+            .hero { padding: 80px 0; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.1rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .feature-card { padding: 40px 30px; }
+            .books-grid { grid-template-columns: 1fr; }
+            .section-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+            .section-header h2 { font-size: 2rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-content { grid-template-columns: 1fr; gap: 40px; }
+            .authors-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+            .authors-filters { padding: 20px; }
+            .filter-options { gap: 10px; }
+            .filter-btn { padding: 8px 16px; font-size: 0.9rem; }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 { font-size: 2.2rem; }
+            .section-title h2 { font-size: 2.2rem; }
+            .feature-card { padding: 30px 20px; }
+            .featured-books { padding: 30px; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .stat-item h3 { font-size: 3.5rem; }
+            .btn { padding: 12px 25px; font-size: 14px; }
+            .authors-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Main -->
+    <header class="header-main">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div>
+                    <div class="logo-text">Biblio<span>X</span></div>
+                    <div class="logo-subtitle">RÉVOLUTION LITTÉRAIRE DU BURUNDI</div>
+                </div>
+            </a>
+            <div class="search-bar">
+                <input type="text" placeholder="Rechercher un livre, auteur ou genre...">
+                <button><i class="fas fa-search"></i> Rechercher</button>
+            </div>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline" id="loginBtn"><i class="fas fa-sign-in-alt"></i>Connexion</a>
+                <a href="#" class="btn btn-primary" id="registerBtn"><i class="fas fa-user-plus"></i>Inscription</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="#" class="active" id="homeLink"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="#" id="catalogueLink"><i class="fas fa-book"></i> Catalogue</a></li>
+                <li><a href="#" id="authorsLink"><i class="fas fa-users"></i> Auteurs</a></li>
+                <li><a href="#" id="genresLink"><i class="fas fa-tags"></i> Genres</a></li>
+                <li><a href="#" id="newLink"><i class="fas fa-star"></i> Nouveautés</a></li>
+                <li><a href="partagevotrelivre.html" id="sellLink"><i class="fas fa-shopping-cart"></i> Vendre un livre</a></li>
+                <li><a href="#" id="aboutLink"><i class="fas fa-info-circle"></i> À propos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breaking News -->
+    <div class="breaking-news">
+        <div class="container">
+            <div class="breaking-label">
+                <i class="fas fa-bullhorn"></i> ACTUALITÉS
+            </div>
+            <div class="news-scroll">
+                <marquee behavior="scroll" direction="left">
+                    🎉 NOUVEAUTÉ : Système de vente directe pour auteurs ! • 📚 75 nouveaux livres cette semaine • 🏆 Concours d'écriture 2024 : Prix de 2,000,000 FBU • ✍️ Masterclass avec Jean Ndayizeye le 20 décembre • 💰 Record : Un auteur a gagné 1,200,000 FBU en un mois !
+                </marquee>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page d'accueil -->
+    <div id="homePage">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>La Renaissance Littéraire Burundaise</h1>
+                <p>La plateforme qui transforme les rêves d'écriture en succès littéraires. Publiez, vendez et construisez votre légende.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-accent" id="exploreBtn"><i class="fas fa-book-open"></i> Explorer la Bibliothèque</a>
+                    <a href="#" class="btn btn-primary" id="careerBtn"><i class="fas fa-pen-fancy"></i> Lancer ma Carrière</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features pour auteurs -->
+        <section class="author-features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Votre Succès, Notre Mission</h2>
+                    <p>Des outils professionnels pour propulser votre carrière d'écrivain au niveau supérieur</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Lancement Immédiat</h3>
+                        <p>Publiez votre premier livre en 24h. Notre équipe vous accompagne à chaque étape, de la rédaction à la commercialisation.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Croissance Exponentielle</h3>
+                        <p>Accédez à des analytics avancés, comprenez votre audience et multipliez vos ventes avec nos stratégies marketing.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3>Revenus Maximisés</h3>
+                        <p>Jusqu'à 80% de royalties, paiements sécurisés et conseils financiers pour optimiser vos revenus d'auteur.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <section class="main-content">
+            <div class="container">
+                <div class="content-grid">
+                    <!-- Featured Books -->
+                    <div class="featured-books">
+                        <div class="section-header">
+                            <h2><i class="fas fa-fire"></i> Livres Populaires</h2>
+                            <a href="#" class="view-all" id="viewAllBtn">Voir tout <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="books-grid">
+                            <div class="book-card" data-book="collines">
+                                <div class="book-cover" style="background-image: url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80')">
+                                    <div class="book-badge">BEST-SELLER</div>
+                                </div>
+                                <div class="book-info">
+                                    <h3 class="book-title">Les Collines Éternelles</h3>
+                                    <p class="book-author">Jean Ndayizeye</p>
+                                    <div class="book-meta">
+                                        <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                                        <span class="price">15,000 FBU</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-card" data-book="tambour">
+                                <div class="book-cover" style="background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80')">
+                                    <div class="book-badge">NOUVEAU</div>
+                                </div>
+                                <div class="book-info">
+                                    <h3 class="book-title">L'Héritage du Tambour</h3>
+                                    <p class="book-author">Marie-Claire Baranshakaje</p>
+                                    <div class="book-meta">
+                                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                        <span class="price">18,000 FBU</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-card" data-book="kirundi">
+                                <div class="book-cover" style="background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80')">
+                                </div>
+                                <div class="book-info">
+                                    <h3 class="book-title">Rêves de Kirundi</h3>
+                                    <p class="book-author">Patrick Nkurunziza</p>
+                                    <div class="book-meta">
+                                        <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                                        <span class="price">12,000 FBU</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-card" data-book="ubumwe">
+                                <div class="book-cover" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80')">
+                                    <div class="book-badge">POPULAIRE</div>
+                                </div>
+                                <div class="book-info">
+                                    <h3 class="book-title">Mémoires d'Ubumwe</h3>
+                                    <p class="book-author">Ange Irakoze</p>
+                                    <div class="book-meta">
+                                        <span class="rating"><i class="fas fa-star"></i> 4.6</span>
+                                        <span class="price">14,500 FBU</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-card" data-book="sources">
+                                <div class="book-cover" style="background-image: url('https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80')">
+                                </div>
+                                <div class="book-info">
+                                    <h3 class="book-title">Le Chant des Sources</h3>
+                                    <p class="book-author">David Manirakiza</p>
+                                    <div class="book-meta">
+                                        <span class="rating"><i class="fas fa-star"></i> 4.5</span>
+                                        <span class="price">16,000 FBU</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-card" data-book="tissage">
+                                <div class="book-cover" style="background-image: url('https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80')">
+                                    <div class="book-badge">LIMITÉ</div>
+                                </div>
+                                <div class="book-info">
+                                    <h3 class="book-title">L'Art du Tissage</h3>
+                                    <p class="book-author">Chantal Niyonkuru</p>
+                                    <div class="book-meta">
+                                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                        <span class="price">22,000 FBU</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="sidebar">
+                        <!-- Top Authors Widget -->
+                        <div class="sidebar-widget">
+                            <h3 class="widget-title"><i class="fas fa-crown"></i> Auteurs en Vedette</h3>
+                            <ul class="top-authors">
+                                <li>
+                                    <div class="author-avatar">JN</div>
+                                    <div class="author-info">
+                                        <div class="author-name">Jean Ndayizeye</div>
+                                        <div class="author-books">12 livres • 45K ventes</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="author-avatar">MB</div>
+                                    <div class="author-info">
+                                        <div class="author-name">Marie-Claire Baranshakaje</div>
+                                        <div class="author-books">8 livres • 38K ventes</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="author-avatar">PN</div>
+                                    <div class="author-info">
+                                        <div class="author-name">Patrick Nkurunziza</div>
+                                        <div class="author-books">6 livres • 32K ventes</div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="author-avatar">AI</div>
+                                    <div class="author-info">
+                                        <div class="author-name">Ange Irakoze</div>
+                                        <div class="author-books">5 livres • 28K ventes</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Newsletter Widget -->
+                        <div class="sidebar-widget">
+                            <h3 class="widget-title"><i class="fas fa-envelope"></i> Newsletter</h3>
+                            <p style="margin-bottom: 20px; color: var(--text-light);">Recevez les dernières nouveautés littéraires directement dans votre boîte mail.</p>
+                            <form class="newsletter-form">
+                                <input type="email" placeholder="Votre email" style="width: 100%; padding: 15px; border: 2px solid var(--border); border-radius: 10px; margin-bottom: 15px; font-size: 16px;">
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">S'abonner</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>126+</h3>
+                        <p>Auteurs Burundais</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p>Livres Publiés</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>150K+</h3>
+                        <p>Lecteurs Actifs</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>25M+</h3>
+                        <p>FBU de Revenus</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page Auteurs améliorée -->
+    <div id="authorsPage" class="authors-page">
+        <section class="authors-section">
+            <div class="container">
+                <h1 class="section-title">Nos Auteurs Burundais</h1>
+                
+                <!-- Filtres pour les auteurs -->
+                <div class="authors-filters">
+                    <h3 class="filter-title">Filtrer par spécialité :</h3>
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-filter="all">Tous les auteurs</button>
+                        <button class="filter-btn" data-filter="roman">Romanciers</button>
+                        <button class="filter-btn" data-filter="poésie">Poètes</button>
+                        <button class="filter-btn" data-filter="essai">Essayistes</button>
+                        <button class="filter-btn" data-filter="jeunesse">Littérature jeunesse</button>
+                    </div>
+                </div>
+                
+                <div class="authors-grid">
+                    <!-- Auteur 1 -->
+                    <div class="author-card">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Jean Ndayizeye" class="author-image">
+                        <div class="author-info">
+                            <h2 class="author-name">Jean Ndayizeye</h2>
+                            <p class="author-role">Romancier et nouvelliste</p>
+                            <p class="author-bio">Spécialiste en littérature burundaise avec plus de 15 ans d'expérience. A publié 12 livres et vendu plus de 45,000 exemplaires. Ses œuvres explorent les traditions et la modernité au Burundi.</p>
+                            <a href="#" class="author-articles">Voir ses 12 livres</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Auteur 2 -->
+                    <div class="author-card">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Marie-Claire Baranshakaje" class="author-image">
+                        <div class="author-info">
+                            <h2 class="author-name">Marie-Claire Baranshakaje</h2>
+                            <p class="author-role">Essayiste et poétesse</p>
+                            <p class="author-bio">Expert en analyse culturelle et patrimoine burundais. Ancienne consultante pour des institutions culturelles internationales. Ses essais sont des références dans l'étude de la culture burundaise.</p>
+                            <a href="#" class="author-articles">Voir ses 8 livres</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Auteur 3 -->
+                    <div class="author-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Patrick Nkurunziza" class="author-image">
+                        <div class="author-info">
+                            <h2 class="author-name">Patrick Nkurunziza</h2>
+                            <p class="author-role">Poète et dramaturge</p>
+                            <p class="author-bio">Passionné par les arts et la culture sous toutes ses formes. Lauréat du prix national de poésie 2022. Ses poèmes célèbrent la beauté des paysages et la richesse culturelle du Burundi.</p>
+                            <a href="#" class="author-articles">Voir ses 6 livres</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Auteur 4 -->
+                    <div class="author-card">
+                        <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Ange Irakoze" class="author-image">
+                        <div class="author-info">
+                            <h2 class="author-name">Ange Irakoze</h2>
+                            <p class="author-role">Romancière et nouvelliste</p>
+                            <p class="author-bio">Spécialisée dans les récits de life et témoignages. Lauréate du prix du roman burundais 2023. Ses œuvres donnent voix aux expériences des femmes burundaises contemporaines.</p>
+                            <a href="#" class="author-articles">Voir ses 5 livres</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Auteur 5 -->
+                    <div class="author-card">
+                        <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="David Manirakiza" class="author-image">
+                        <div class="author-info">
+                            <h2 class="author-name">David Manirakiza</h2>
+                            <p class="author-role">Romancier et essayiste</p>
+                            <p class="author-bio">A couvert des thèmes sociaux et politiques dans plusieurs de ses œuvres. Spécialiste des questions identitaires. Ses romans explorent les défis de la société burundaise moderne.</p>
+                            <a href="#" class="author-articles">Voir ses 7 livres</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Auteur 6 -->
+                    <div class="author-card">
+                        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Chantal Niyonkuru" class="author-image">
+                        <div class="author-info">
+                            <h2 class="author-name">Chantal Niyonkuru</h2>
+                            <p class="author-role">Autrice jeunesse et illustratrice</p>
+                            <p class="author-bio">Docteure en littérature, elle crée des œuvres éducatives et divertissantes pour les jeunes lecteurs. Ses livres illustrés initient les enfants à la culture burundaise.</p>
+                            <a href="#" class="author-articles">Voir ses 9 livres</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <a href="#" class="active">1</a>
+                    <a href="#">2</a>
+                    <a href="#">3</a>
+                    <a href="#">4</a>
+                    <a href="#">Suivant →</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer amélioré -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column footer-about">
+                    <h3>À propos de BiblioX</h3>
+                    <p>BiblioX est la première plateforme dédiée à la promotion et à la commercialisation de la littérature burundaise. Nous connectons les auteurs talentueux avec des lecteurs passionnés.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column footer-links">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="#" id="footerHome"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                        <li><a href="#" id="footerCatalogue"><i class="fas fa-chevron-right"></i> Catalogue</a></li>
+                        <li><a href="#" id="footerAuthors"><i class="fas fa-chevron-right"></i> Auteurs</a></li>
+                        <li><a href="#" id="footerGenres"><i class="fas fa-chevron-right"></i> Genres</a></li>
+                        <li><a href="#" id="footerNew"><i class="fas fa-chevron-right"></i> Nouveautés</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column footer-links">
+                    <h3>Ressources</h3>
+                    <ul>
+                        <li><a href="#" id="footerPublish"><i class="fas fa-chevron-right"></i> Comment publier</a></li>
+                        <li><a href="#" id="footerTerms"><i class="fas fa-chevron-right"></i> Conditions d'utilisation</a></li>
+                        <li><a href="#" id="footerPrivacy"><i class="fas fa-chevron-right"></i> Politique de confidentialité</a></li>
+                        <li><a href="#" id="footerFaq"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="#" id="footerBlog"><i class="fas fa-chevron-right"></i> Blog littéraire</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column footer-contact">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Avenue de l'Indépendance, Bujumbura, Burundi</li>
+                        <li><i class="fas fa-phone"></i> +257 61 123 456</li>
+                        <li><i class="fas fa-envelope"></i> contact@bibliox.bi</li>
+                        <li><i class="fas fa-clock"></i> Lun - Ven: 8h00 - 18h00</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Abonnez-vous à notre newsletter pour recevoir les dernières actualités littéraires et les nouveautés.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Votre adresse email" required>
+                        <button type="submit">S'abonner</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 BiblioX - Tous droits réservés. La référence des livres burundais.</p>
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="#" id="footerPrivacy2">Confidentialité</a>
+                    <a href="#" id="footerTerms2">Conditions</a>
+                    <a href="#" id="footerCookies">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les détails -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Détails</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Le contenu sera inséré ici dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gestion de la navigation entre pages
+        document.addEventListener('DOMContentLoaded', function() {
+            const homePage = document.getElementById('homePage');
+            const authorsPage = document.getElementById('authorsPage');
+            const homeLink = document.getElementById('homeLink');
+            const authorsLink = document.getElementById('authorsLink');
+            const footerHome = document.getElementById('footerHome');
+            const footerAuthors = document.getElementById('footerAuthors');
+
+            // Fonction pour afficher la page d'accueil
+            function showHomePage() {
+                homePage.style.display = 'block';
+                authorsPage.style.display = 'none';
+                updateActiveNav('homeLink');
+            }
+
+            // Fonction pour afficher la page des auteurs
+            function showAuthorsPage() {
+                homePage.style.display = 'none';
+                authorsPage.style.display = 'block';
+                updateActiveNav('authorsLink');
+            }
+
+            // Fonction pour mettre à jour la navigation active
+            function updateActiveNav(activeId) {
+                const navLinks = document.querySelectorAll('.nav-menu a');
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+                document.getElementById(activeId).classList.add('active');
+            }
+
+            // Événements de navigation
+            homeLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showHomePage();
+            });
+
+            authorsLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showAuthorsPage();
+            });
+
+            footerHome.addEventListener('click', function(e) {
+                e.preventDefault();
+                showHomePage();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            footerAuthors.addEventListener('click', function(e) {
+                e.preventDefault();
+                showAuthorsPage();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Afficher la page d'accueil par défaut
+            showHomePage();
+
+            // Gestion des filtres pour les auteurs
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Retirer la classe active de tous les boutons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Ajouter la classe active au bouton cliqué
+                    this.classList.add('active');
+                    
+                    // Filtrer les auteurs selon le critère sélectionné
+                    const filter = this.getAttribute('data-filter');
+                    filterAuthors(filter);
+                });
+            });
+            
+            // Fonction pour filtrer les auteurs
+            function filterAuthors(filter) {
+                const authorCards = document.querySelectorAll('.author-card');
+                
+                authorCards.forEach(card => {
+                    if (filter === 'all') {
+                        card.style.display = 'flex';
+                    } else {
+                        const role = card.querySelector('.author-role').textContent.toLowerCase();
+                        if (role.includes(filter)) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    }
+                });
+            }
+
+            // Animation des statistiques
+            const statNumbers = document.querySelectorAll('.stat-item h3');
+            
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.textContent.replace('+', '').replace('M+', '000000').replace('K+', '000'));
+                let current = 0;
+                const increment = target / 100;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = stat.textContent.includes('M') ? 
+                            (target/1000000).toFixed(0) + 'M+' :
+                            stat.textContent.includes('K') ? 
+                            (target/1000).toFixed(0) + 'K+' :
+                            target.toLocaleString() + '+';
+                        clearInterval(timer);
+                    } else {
+                        const displayValue = stat.textContent.includes('M') ? 
+                            (current/1000000).toFixed(0) + 'M+' :
+                            stat.textContent.includes('K') ? 
+                            (current/1000).toFixed(0) + 'K+' :
+                            Math.floor(current).toLocaleString() + '+';
+                        stat.textContent = displayValue;
+                    }
+                }, 20);
+            });
+
+            // Animation au scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.feature-card, .book-card, .sidebar-widget, .author-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+
+            // Effet de parallaxe sur la hero section
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const hero = document.querySelector('.hero');
+                if (hero) {
+                    hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                }
+            });
+
+            // Gestion de la recherche
+            const searchInput = document.querySelector('.search-bar input');
+            const searchButton = document.querySelector('.search-bar button');
+            
+            searchButton.addEventListener('click', function() {
+                performSearch();
+            });
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            function performSearch() {
+                const query = searchInput.value.trim();
+                if (query) {
+                    showModal('Résultats de recherche', `<p>Vous avez recherché : <strong>${query}</strong></p>
+                    <p>Voici les résultats correspondant à votre recherche :</p>
+                    <ul>
+                        <li><strong>Les Collines Éternelles</strong> - Jean Ndayizeye</li>
+                        <li><strong>L'Héritage du Tambour</strong> - Marie-Claire Baranshakaje</li>
+                        <li><strong>Rêves de Kirundi</strong> - Patrick Nkurunziza</li>
+                    </ul>
+                    <p>Utilisez les filtres pour affiner votre recherche.</p>`);
+                }
+            }
+
+            // Animation des livres au survol
+            const bookCards = document.querySelectorAll('.book-card');
+            bookCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-15px) scale(1.03)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+
+                // Gestion du clic sur les livres
+                card.addEventListener('click', function() {
+                    const bookId = this.getAttribute('data-book');
+                    showBookDetails(bookId);
+                });
+            });
+
+            // Animation des auteurs au survol
+            const authorCards = document.querySelectorAll('.author-card');
+            authorCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Gestion du clic sur les liens d'auteurs
+            const authorLinks = document.querySelectorAll('.author-articles');
+            authorLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const authorName = this.closest('.author-card').querySelector('.author-name').textContent;
+                    showModal('Livres de ' + authorName, `<p>Découvrez tous les livres publiés par ${authorName}.</p>
+                    <p>Cette fonctionnalité sera bientôt disponible avec une navigation complète vers le profil de l'auteur et sa bibliographie.</p>`);
+                });
+            });
+
+            // Gestion du formulaire de newsletter
+            const newsletterForm = document.querySelector('.footer-newsletter form');
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                if (email) {
+                    showModal('Inscription à la newsletter', `<p>Merci de vous être abonné à notre newsletter avec l'adresse : <strong>${email}</strong></p>
+                    <p>Vous recevrez bientôt nos dernières actualités littéraires et nouveautés.</p>`);
+                    this.reset();
+                }
+            });
+
+            // Gestion de la FAQ
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', function() {
+                    // Fermer tous les autres items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Basculer l'état de l'item actuel
+                    item.classList.toggle('active');
+                });
+            });
+
+            // Gestion des autres liens du header
+            document.getElementById('catalogueLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                showModal('Catalogue', `<p>Découvrez notre vaste collection de livres burundais.</p>
+                <p>Notre catalogue contient plus de 2,500 œuvres dans tous les genres :</p>
+                <ul>
+                    <li>Romans et nouvelles</li>
+                    <li>Poésie</li>
+                    <li>Théâtre</li>
+                    <li>Essais</li>
+                    <li>Littérature jeunesse</li>
+                </ul>
+                <p>Utilisez notre moteur de recherche pour trouver des livres par titre, auteur ou genre.</p>`);
+            });
+
+            document.getElementById('genresLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                showModal('Genres Littéraires', `<p>Explorez la diversité des genres littéraires burundais.</p>
+                <p>Nos principales catégories :</p>
+                <ul>
+                    <li><strong>Littérature générale</strong> - Romans, nouvelles</li>
+                    <li><strong>Poésie</strong> - Vers libres, sonnets, poèmes épiques</li>
+                    <li><strong>Théâtre</strong> - Pièces contemporaines et classiques</li>
+                    <li><strong>Essais</strong> - Documents, analyses sociales</li>
+                    <li><strong>Jeunesse</strong> - Contes, histoires éducatives</li>
+                    <li><strong>Science-fiction</strong> - Futurisme africain</li>
+                </ul>`);
+            });
+
+            document.getElementById('newLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                showModal('Nouveautés', `<p>Découvrez les dernières publications sur BiblioX.</p>
+                <p>Cette semaine, nous avons ajouté 75 nouveaux livres :</p>
+                <ul>
+                    <li><strong>L'Héritage du Tambour</strong> - Marie-Claire Baranshakaje</li>
+                    <li><strong>Rêves de Kirundi</strong> - Patrick Nkurunziza</li>
+                    <li><strong>L'Art du Tissage</strong> - Chantal Niyonkuru</li>
+                    <li><strong>Mémoires d'Ubumwe</strong> - Ange Irakoze</li>
+                </ul>
+                <p>Ne manquez pas nos coups de cœur de la semaine !</p>`);
+            });
+
+            document.getElementById('sellLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                showModal('Vendre un Livre', `<p>Devenez auteur sur BiblioX et partagez votre talent.</p>
+                <p>Avantages de publier avec nous :</p>
+                <ul>
+                    <li>Jusqu'à 80% de royalties</li>
+                    <li>Publication en 24 heures</li>
+                    <li>Distribution nationale et internationale</li>
+                    <li>Support marketing professionnel</li>
+                    <li>Protection des droits d'auteur</li>
+                </ul>
+                <p>Commencez votre carrière d'écrivain dès aujourd'hui !</p>`);
+            });
+
+            document.getElementById('aboutLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                showModal('À Propos de BiblioX', `<p>BiblioX est la révolution littéraire du Burundi.</p>
+                <p>Notre mission :</p>
+                <ul>
+                    <li>Promouvoir la littérature burundaise</li>
+                    <li>Connecter auteurs et lecteurs</li>
+                    <li>Démocratiser l'accès à la culture</li>
+                    <li>Valoriser le patrimoine littéraire</li>
+                </ul>
+                <p>Fondé en 2020, BiblioX a déjà publié plus de 2,500 livres et généré 25 millions de FBU de revenus pour nos auteurs.</p>
+                <p>Rejoignez la communauté littéraire la plus dynamique du Burundi !</p>`);
+            });
+
+            // Gestion des boutons de la hero section
+            document.getElementById('exploreBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('catalogueLink').click();
+            });
+
+            document.getElementById('careerBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('sellLink').click();
+            });
+
+            document.getElementById('viewAllBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('catalogueLink').click();
+            });
+
+            // Gestion des autres liens du footer
+            const footerLinks = [
+                'footerCatalogue', 'footerGenres', 'footerNew',
+                'footerPublish', 'footerTerms', 'footerPrivacy', 'footerFaq', 'footerBlog',
+                'footerPrivacy2', 'footerTerms2', 'footerCookies'
+            ];
+
+            footerLinks.forEach(linkId => {
+                document.getElementById(linkId).addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const correspondingHeaderLink = linkId.replace('footer', '').toLowerCase() + 'Link';
+                    if (document.getElementById(correspondingHeaderLink)) {
+                        document.getElementById(correspondingHeaderLink).click();
+                    } else {
+                        // Pour les liens spécifiques au footer
+                        if (linkId === 'footerFaq') {
+                            // Scroll vers la section FAQ
+                            document.querySelector('.faq-section').scrollIntoView({ behavior: 'smooth' });
+                        } else if (linkId === 'footerPublish') {
+                            document.getElementById('sellLink').click();
+                        } else {
+                            showModal('Information', `<p>Cette page est en cours de développement.</p>
+                            <p>Revenez bientôt pour découvrir ce contenu !</p>`);
+                        }
+                    }
+                });
+            });
+
+            // Gestion des boutons d'authentification
+            document.getElementById('loginBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                showModal('Connexion', `<p>Connectez-vous à votre compte BiblioX.</p>
+                <form style="display: flex; flex-direction: column; gap: 15px;">
+                    <input type="email" placeholder="Votre email" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                    <input type="password" placeholder="Votre mot de passe" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Se connecter</button>
+                </form>
+                <p style="margin-top: 15px; text-align: center;">
+                    <a href="#" style="color: var(--primary);">Mot de passe oublié ?</a>
+                </p>`);
+            });
+
+            document.getElementById('registerBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                showModal('Inscription', `<p>Créez votre compte BiblioX en quelques secondes.</p>
+                <form style="display: flex; flex-direction: column; gap: 15px;">
+                    <input type="text" placeholder="Nom complet" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                    <input type="email" placeholder="Votre email" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                    <input type="password" placeholder="Créez un mot de passe" style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                    <select style="padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                        <option>Je suis un lecteur</option>
+                        <option>Je suis un auteur</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Créer mon compte</button>
+                </form>
+                <p style="margin-top: 15px; text-align: center;">
+                    En créant un compte, vous acceptez nos <a href="#" style="color: var(--primary);">conditions d'utilisation</a>.
+                </p>`);
+            });
+
+            // Fonction pour afficher les détails d'un livre
+            function showBookDetails(bookId) {
+                const bookDetails = {
+                    'collines': {
+                        title: 'Les Collines Éternelles',
+                        author: 'Jean Ndayizeye',
+                        content: `<p><strong>Les Collines Éternelles</strong> est un roman poignant qui explore les liens familiaux à travers les générations dans le Burundi rural.</p>
+                        <p><strong>Résumé :</strong> À travers le regard de trois générations d'une même famille, ce roman dépeint les transformations du Burundi, des traditions ancestrales aux défis contemporains. Une œuvre qui célèbre la résilience et la beauté des paysages burundais.</p>
+                        <p><strong>Genre :</strong> Roman familial</p>
+                        <p><strong>Pages :</strong> 320</p>
+                        <p><strong>Langue :</strong> Français</p>
+                        <p><strong>Prix :</strong> 15,000 FBU</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;">Acheter maintenant</button>`
+                    },
+                    'tambour': {
+                        title: 'L\'Héritage du Tambour',
+                        author: 'Marie-Claire Baranshakaje',
+                        content: `<p><strong>L'Héritage du Tambour</strong> est une exploration fascinante de la culture musicale burundaise et de sa transmission.</p>
+                        <p><strong>Résumé :</strong> Ce documentaire littéraire retrace l'histoire du tambour sacré du Burundi, symbole de la royauté et de l'identité nationale. L'auteure nous guide à travers les rituels, les légendes et la place du tambour dans la société contemporaine.</p>
+                        <p><strong>Genre :</strong> Documentaire culturel</p>
+                        <p><strong>Pages :</strong> 280</p>
+                        <p><strong>Langue :</strong> Français</p>
+                        <p><strong>Prix :</strong> 18,000 FBU</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;">Acheter maintenant</button>`
+                    },
+                    'kirundi': {
+                        title: 'Rêves de Kirundi',
+                        author: 'Patrick Nkurunziza',
+                        content: `<p><strong>Rêves de Kirundi</strong> est un recueil de poésie qui célèbre la beauté de la langue kirundi.</p>
+                        <p><strong>Résumé :</strong> Ces poèmes, écrits en kirundi avec traduction française en regard, explorent les thèmes de l'amour, de la nature et de l'identité culturelle. Une invitation à découvrir la richesse poétique d'une langue souvent méconnue.</p>
+                        <p><strong>Genre :</strong> Poésie bilingue</p>
+                        <p><strong>Pages :</strong> 150</p>
+                        <p><strong>Langue :</strong> Kirundi/Français</p>
+                        <p><strong>Prix :</strong> 12,000 FBU</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;">Acheter maintenant</button>`
+                    },
+                    'ubumwe': {
+                        title: 'Mémoires d\'Ubumwe',
+                        author: 'Ange Irakoze',
+                        content: `<p><strong>Mémoires d'Ubumwe</strong> est un témoignage poignant sur la reconstruction après les conflits.</p>
+                        <p><strong>Résumé :</strong> À travers son histoire personnelle, l'auteure explore le concept d'Ubumwe (unité) et son importance dans la guérison collective. Un récit courageux qui offre des perspectives sur la réconciliation et l'espoir.</p>
+                        <p><strong>Genre :</strong> Témoignage</p>
+                        <p><strong>Pages :</strong> 240</p>
+                        <p><strong>Langue :</strong> Français</p>
+                        <p><strong>Prix :</strong> 14,500 FBU</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;">Acheter maintenant</button>`
+                    },
+                    'sources': {
+                        title: 'Le Chant des Sources',
+                        author: 'David Manirakiza',
+                        content: `<p><strong>Le Chant des Sources</strong> est un roman initiatique qui suit le parcours d'un jeune berger.</p>
+                        <p><strong>Résumé :</strong> Dans les hautes terres du Burundi, un jeune garçon découvre le pouvoir des sources sacrées et la sagesse des anciens. Un voyage spirituel au cœur des traditions et des paysages enchanteurs du pays.</p>
+                        <p><strong>Genre :</strong> Roman initiatique</p>
+                        <p><strong>Pages :</strong> 300</p>
+                        <p><strong>Langue :</strong> Français</p>
+                        <p><strong>Prix :</strong> 16,000 FBU</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;">Acheter maintenant</button>`
+                    },
+                    'tissage': {
+                        title: 'L\'Art du Tissage',
+                        author: 'Chantal Niyonkuru',
+                        content: `<p><strong>L'Art du Tissage</strong> est un hommage aux artisanes et à leur savoir-faire ancestral.</p>
+                        <p><strong>Résumé :</strong> Ce livre magnifiquement illustré présente les techniques de tissage traditionnel burundais, les motifs symboliques et les histoires derrière chaque création. Un patrimoine culturel à préserver et à célébrer.</p>
+                        <p><strong>Genre :</strong> Art et artisanat</p>
+                        <p><strong>Pages :</strong> 180</p>
+                        <p><strong>Langue :</strong> Français</p>
+                        <p><strong>Prix :</strong> 22,000 FBU</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;">Acheter maintenant</button>`
+                    }
+                };
+
+                if (bookDetails[bookId]) {
+                    showModal(bookDetails[bookId].title, bookDetails[bookId].content);
+                }
+            }
+
+            // Fonction pour afficher la modal
+            function showModal(title, content) {
+                document.getElementById('modalTitle').textContent = title;
+                document.getElementById('modalBody').innerHTML = content;
+                document.getElementById('detailsModal').style.display = 'flex';
+            }
+
+            // Fermer la modal
+            document.querySelector('.close-modal').addEventListener('click', function() {
+                document.getElementById('detailsModal').style.display = 'none';
+            });
+
+            // Fermer la modal en cliquant à l'extérieur
+            window.addEventListener('click', function(e) {
+                if (e.target === document.getElementById('detailsModal')) {
+                    document.getElementById('detailsModal').style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
